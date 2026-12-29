@@ -3,6 +3,7 @@ FROM pytorch/pytorch:2.11.0-cuda12.8-cudnn9-runtime
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    PIP_BREAK_SYSTEM_PACKAGES=1 \
     GIT_PYTHON_REFRESH=quiet \
     HOME=/home/comfy \
     COMFY_DIR=/opt/ComfyUI \
