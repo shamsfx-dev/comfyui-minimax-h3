@@ -21,12 +21,13 @@ RUN mkdir -p /opt /home/comfy /tmp && chmod -R 777 /home/comfy /tmp
 # 1. Clone ComfyUI core
 RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git "${COMFY_DIR}"
 
-# 2. Clone the exact 5 custom nodes used by MiniMax H3 All-in-One Workflow
+# 2. Clone the exact 6 custom nodes used by MiniMax H3 All-in-One Workflow (v1 + v2)
 RUN git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Manager.git "${COMFY_DIR}/custom_nodes/ComfyUI-Manager" && \
     git clone --depth 1 https://github.com/kijai/ComfyUI-KJNodes.git "${COMFY_DIR}/custom_nodes/ComfyUI-KJNodes" && \
     git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git "${COMFY_DIR}/custom_nodes/ComfyUI-VideoHelperSuite" && \
     git clone --depth 1 https://github.com/yusu-02/ComfyUI-Yusu-MiniMaxH3-Unified.git "${COMFY_DIR}/custom_nodes/ComfyUI-Yusu-MiniMaxH3-Unified" && \
-    git clone --depth 1 https://github.com/T8mars/comfyui-minimax-h3-audio-T8.git "${COMFY_DIR}/custom_nodes/comfyui-minimax-h3-audio-T8"
+    git clone --depth 1 https://github.com/T8mars/comfyui-minimax-h3-audio-T8.git "${COMFY_DIR}/custom_nodes/comfyui-minimax-h3-audio-T8" && \
+    git clone --depth 1 https://github.com/evanspearman/ComfyMath.git "${COMFY_DIR}/custom_nodes/ComfyMath"
 
 # 3. Pin preinstalled PyTorch/CUDA 12.8 stack so pip NEVER pulls duplicate CUDA 13 torch-2.16
 RUN python3 - <<'PY' > /tmp/constraints.txt
